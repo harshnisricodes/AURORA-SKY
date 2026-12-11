@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURORA SKY - A beautiful live weather dashboard with current conditions and a 5-day forecast.">
+    <title>AURORA SKY | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <header class="navbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>AURORA <strong>SKY</strong></span>
+            </a>
+
+            <span class="nav-label">WEATHER INTELLIGENCE DASHBOARD</span>
+        </header>
+
+        <main class="main-content">
+
+            <section class="welcome-section">
+                <p class="eyebrow">YOUR WEATHER, REIMAGINED</p>
+                <h1>Every Sky Has a <span>Story.</span></h1>
+                <p class="subtitle">
+                    Discover the weather around you with a clearer view of every day.
+                </p>
+            </section>
+
+            <section class="search-section">
+                <form id="searchForm" class="search-form">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search for a city..."
+                        aria-label="Enter city name"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="searchButton">
+                        Explore Weather
+                    </button>
+                </form>
+
+                <p id="statusMessage" class="status-message" role="status" aria-live="polite">
+                    Search for a city to discover its weather.
+                </p>
+            </section>
+
+            <section id="weatherContent" class="weather-content" hidden>
+
+                <div class="current-weather-card">
+                    <div class="current-top">
+                        <div>
+                            <p class="card-label">CURRENT WEATHER</p>
+                            <h2 id="cityName">City Name</h2>
+                            <p id="currentDate" class="current-date">Today</p>
+                        </div>
+
+                        <div class="weather-symbol" id="currentIcon" aria-hidden="true">
+                            ☀
+                        </div>
+                    </div>
+
+                    <div class="temperature-section">
+                        <h3 id="currentTemperature">--°</h3>
+                        <p id="weatherDescription">Weather condition</p>
+                    </div>
+
+                    <div class="weather-divider"></div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🌡</span>
+                            <div>
+                                <p>Feels Like</p>
+                                <strong id="feelsLike">--°C</strong>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">💧</span>
+                            <div>
+                                <p>Humidity</p>
+                                <strong id="humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">💨</span>
+                            <div>
+                                <p>Wind Speed</p>
+                                <strong id="windSpeed">-- km/h</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="forecast-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="card-label">PLAN AHEAD</p>
+                            <h2>5-Day Forecast</h2>
+                        </div>
+                        <span class="forecast-note">The days ahead</span>
+                    </div>
+
+                    <div id="forecastContainer" class="forecast-grid">
+                        <!-- Forecast cards are added using JavaScript -->
+                    </div>
+                </section>
+
+            </section>
+
+            <section id="emptyState" class="empty-state">
+                <div class="empty-icon">☁</div>
+                <h2>A world of weather awaits.</h2>
+                <p>Enter a city above and let AURORA SKY reveal its forecast.</p>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 AURORA SKY</p>
+            <p>Every Sky Has a Story. <span>✦</span></p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
